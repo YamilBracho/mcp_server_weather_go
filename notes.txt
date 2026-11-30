@@ -1,0 +1,59 @@
+ go build -o mcp-weather.exe  
+  npx @modelcontextprotocol/inspector ./mcp-weather
+
+  - Probar en Claude Desktop, VSCode o Cursor 
+
+  1) Tomar ruta del ejecutable
+  C:\Users\Yamil\Documents\_prog\mcp-typescript-01\weather-go\mcp-weather.exe
+
+Claude Desktop
+1. Abre Claude Desktop, ve al menú superior izquierdo (las tres líneas) > File > Settings... > Developer > Edit Config.
+2. Esto abrirá el archivo %APPDATA%\Claude\claude_desktop_config.json. Agrega tu servidor dentro de "mcpServers":
+
+{
+  "mcpServers": {
+    "weather-go": {
+      "command": "C:\\Users\\Yamil\\Documents\\_prog\\mcp-typescript-01\\weather-go\\mcp-weather.exe"
+    }
+  }
+}
+
+3. Reinicia por completo Claude Desktop (ciérralo también desde el icono de la bandeja del sistema junto al reloj) para que cargue el servidor.
+4. En el chat verás el icono de enchufe/herramientas; ahí podrás adjuntar tu recurso city y usar el prompt o la herramienta.
+
+=================================================================================================
+
+
+2. Cursor
+
+1. Abre Cursor y ve a Settings (Ctrl + Shift + J) > MCP > + Add new global MCP server (o crea el archivo .cursor/mcp.json dentro de la raíz de tu proyecto).
+2. Pega la siguiente configuración:
+
+{
+  "mcpServers": {
+    "weather-go": {
+      "command": "C:\\Users\\Yamil\\Documents\\_prog\\mcp-typescript-01\\weather-go\\mcp-weather.exe"
+    }
+  }
+}
+
+3. Guarda el archivo. En la pestaña de MCP de Cursor verás un punto verde junto a weather-go.
+4. Abre el chat/Composer (Ctrl + L o Ctrl + I), escribe @ y selecciona el recurso city para adjuntarlo a tu pregunta (por ejemplo: "¿Cómo está el clima hoy en Bogotá según @city?").
+
+=================================================================================================
+
+
+3. VS Code (GitHub Copilot Chat)
+
+VS Code usa la clave "servers" en lugar de "mcpServers" y pide especificar "type": "stdio".
+1. Crea una carpeta .vscode en la raíz de tu proyecto y dentro crea el archivo .vscode/mcp.json (o abre la paleta de comandos con Ctrl + Shift + P y busca MCP: Open User Configuration).
+2. Agrega este bloque
+
+{
+  "servers": {
+    "weather-go": {
+      "type": "stdio",
+      "command": "C:\\Users\\Yamil\\Documents\\_prog\\mcp-typescript-01\\weather-go\\mcp-weather.exe"
+    }
+  }
+}
