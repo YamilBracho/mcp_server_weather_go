@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "weather-go": {
+      "type": "stdio",
+      "command": "C:\\Users\\Yamil\\Documents\\_prog\\mcp-typescript-01\\weather-go\\mcp-weather.exe"
+    }
+  }
+}
